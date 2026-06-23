@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Afrodite Secrets - Luxo e Beleza</title>
+    
+    <!-- ===== FONTES ===== -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- ===== CSS DIRETAMENTE AQUI ===== -->
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #d4af37;
+            --gold-dark: #c9a94e;
+            --gold-light: #f0e0b0;
+            --white: #ffffff;
+            --black: #1a1a1a;
+            --gray: #f5f0eb;
+            --text: #2c2c2c;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+            --radius: 12px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            background: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-family: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .section-padding {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 400;
+            color: var(--black);
+            text-align: center;
+            margin-bottom: 40px;
+            letter-spacing: 2px;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 2px;
+            background: var(--gold);
+            margin: 12px auto 0;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-block;
+            padding: 14px 40px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            border-radius: 50px;
+            transition: var(--transition);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            color: var(--white);
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-gold:hover {
+            background: var(--gold-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-sm {
+            padding: 8px 24px;
+            font-size: 0.8rem;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+            padding: 12px 0;
+        }
+
+        .header-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header-left,
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            padding: 6px;
+        }
+
+        .menu-toggle span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--black);
+            transition: var(--transition);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--black);
+            letter-spacing: 3px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .logo-icon {
+            color: var(--gold);
+            font-size: 1.8rem;
+            margin-right: 4px;
+        }
+
+        .logo-secrets {
+            font-weight: 300;
+            color: var(--gold);
+        }
+
+        .icon-btn {
+            position: relative;
+            padding: 6px;
+            color: var(--black);
+            transition: var(--transition);
+        }
+
+        .icon-btn:hover {
+            color: var(--gold);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background: var(--gold);
+            color: var(--white);
+            font-size: 0.65rem;
+            font-weight: 600;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        /* ===== MAIN NAV ===== */
+        .main-nav {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .main-nav.open {
+            max-height: 300px;
+        }
+
+        .nav-list {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            padding: 16px 0 8px;
+        }
+
+        .nav-list a {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text);
+            transition: var(--transition);
+            letter-spacing: 1px;
+            position: relative;
+        }
+
+        .nav-list a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: var(--transition);
+        }
+
+        .nav-list a:hover::after,
+        .nav-list a.active::after {
+            width: 100%;
+        }
+
+        .nav-list a:hover {
+            color: var(--gold);
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 20px 80px;
+            background:
+                radial-gradient(ellipse at 30% 50%, rgba(212, 175, 55, 0.06) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 50%, rgba(212, 175, 55, 0.04) 0%, transparent 60%),
+                var(--white);
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath d='M30 0L36.18 21.18L57.36 23.18L41.64 35.82L46.18 57.36L30 45L13.82 57.36L18.36 35.82L2.64 23.18L23.82 21.18Z' fill='%23d4af37' opacity='0.03'/%3E%3C/svg%3E");
+            background-size: 120px 120px;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+        }
+
+        .hero-subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            color: var(--gold);
+            letter-spacing: 6px;
+            margin-bottom: 16px;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.4rem, 6vw, 4.2rem);
+            font-weight: 400;
+            color: var(--black);
+            line-height: 1.2;
+            margin-bottom: 32px;
+        }
+
+        .hero-title br {
+            display: none;
+        }
+
+        @media (min-width: 600px) {
+            .hero-title br {
+                display: block;
+            }
+        }
+
+        /* ===== CATEGORIES ===== */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+        }
+
+        .category-card {
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .category-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow);
+        }
+
+        .category-img {
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding: 20px;
+            border-radius: var(--radius);
+            position: relative;
+        }
+
+        .category-img span {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: var(--gold);
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            padding: 8px 28px;
+            border-radius: 50px;
+            letter-spacing: 2px;
+        }
+
+        /* ===== PRODUCTS ===== */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: var(--transition);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow);
+            border-color: var(--gold-light);
+        }
+
+        .product-image {
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            display: flex;
+            justify-content: flex-end;
+            padding: 12px;
+        }
+
+        .favorite-btn {
+            font-size: 1.6rem;
+            color: rgba(0, 0, 0, 0.2);
+            transition: var(--transition);
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(4px);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .favorite-btn:hover,
+        .favorite-btn.active {
+            color: #e74c3c;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .product-info {
+            padding: 16px 20px 20px;
+            text-align: center;
+        }
+
+        .product-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 400;
+            margin-bottom: 4px;
+        }
+
+        .product-price {
+            font-weight: 600;
+            color: var(--gold);
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+        }
+
+        /* ===== TESTIMONIALS ===== */
+        .testimonials {
+            background: var(--gray);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: var(--white);
+            padding: 30px 24px;
+            border-radius: var(--radius);
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .testimonial-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-size: cover;
+            background-position: center;
+            margin: 0 auto 16px;
+            border: 2px solid var(--gold);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            font-size: 0.95rem;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .testimonial-author {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--gold-dark);
+        }
+
+        /* ===== NEWSLETTER ===== */
+        .newsletter {
+            background: var(--black);
+            color: var(--white);
+        }
+
+        .newsletter .section-title {
+            color: var(--white);
+        }
+
+        .newsletter .section-title::after {
+            background: var(--gold);
+        }
+
+        .newsletter-content {
+            text-align: center;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .newsletter-content p {
+            font-weight: 300;
+            margin-bottom: 24px;
+            opacity: 0.8;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            min-width: 200px;
+            padding: 14px 20px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--white);
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .newsletter-form input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .newsletter-form input:focus {
+            outline: none;
+            border-color: var(--gold);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .newsletter-form .btn-gold {
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.2);
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--black);
+            border-top: 1px solid rgba(212, 175, 55, 0.15);
+            padding: 40px 0 24px;
+        }
+
+        .footer-content {
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+        }
+
+        .footer-logo .logo-icon {
+            color: var(--gold);
+        }
+
+        .footer-logo .logo-secrets {
+            color: var(--gold);
+            font-weight: 300;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .footer-links a {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.5);
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        .footer-social {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .footer-social a {
+            color: rgba(255, 255, 255, 0.4);
+            transition: var(--transition);
+            padding: 6px;
+        }
+
+        .footer-social a:hover {
+            color: var(--gold);
+            transform: translateY(-2px);
+        }
+
+        .footer-copy {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.3);
+            letter-spacing: 1px;
+        }
+
+        /* ===== TOAST ===== */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--black);
+            color: var(--white);
+            padding: 12px 32px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 9999;
+            pointer-events: none;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .toast .highlight {
+            color: var(--gold);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+
+            .nav-list {
+                flex-direction: column;
+                align-items: center;
+                gap: 12px;
+                padding: 8px 0 16px;
+            }
+
+            .nav-list a {
+                font-size: 1rem;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+            }
+
+            .logo-icon {
+                font-size: 1.4rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .hero {
+                min-height: 80vh;
+                padding: 100px 16px 60px;
+            }
+
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+                gap: 16px;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+                margin: 0 auto;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .newsletter-form input {
+                min-width: unset;
+            }
+
+            .footer-links {
+                gap: 16px;
+            }
+
+            .footer-links a {
+                font-size: 0.7rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .section-padding {
+                padding: 40px 0;
+            }
+
+            .categories-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+            }
+
+            .category-img {
+                height: 160px;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+            }
+
+            .product-image {
+                height: 160px;
+            }
+
+            .product-name {
+                font-size: 0.9rem;
+            }
+
+            .btn {
+                padding: 10px 24px;
+                font-size: 0.8rem;
+            }
+
+            .hero-title {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+        <div class="container header-container">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+
+            <div class="header-center">
+                <a href="#" class="logo">
+                    <span class="logo-icon">✦</span>
+                    AFRODITE <span class="logo-secrets">SECRETS</span>
+                </a>
+            </div>
+
+            <div class="header-right">
+                <button class="icon-btn" aria-label="Buscar">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                    </svg>
+                </button>
+                <button class="icon-btn" aria-label="Perfil">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                </button>
+                <button class="icon-btn cart-btn" aria-label="Carrinho">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="9" cy="21" r="1"/>
+                        <circle cx="20" cy="21" r="1"/>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                    </svg>
+                    <span class="cart-badge">0</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ===== MENU NAV ===== -->
+        <nav class="main-nav" id="mainNav">
+            <ul class="nav-list">
+                <li><a href="#" class="active">Início</a></li>
+                <li><a href="#">Produtos</a></li>
+                <li><a href="#">Sobre</a></li>
+                <li><a href="#">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- ===== BANNER ===== -->
+        <section class="hero">
+            <div class="hero-content">
+                <p class="hero-subtitle">✦ Coleção Exclusiva</p>
+                <h1 class="hero-title">Beleza que revela segredos.<br />Luxo que você merece.</h1>
+                <a href="#" class="btn btn-gold">Descubra a coleção</a>
+            </div>
+        </section>
+
+        <!-- ===== CATEGORIAS ===== -->
+        <section class="categories section-padding">
+            <div class="container">
+                <h2 class="section-title">Categorias</h2>
+                <div class="categories-grid">
+                    <div class="category-card">
+                        <div class="category-img" style="background-image: url('data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'200\' height=\'200\' viewBox=\'0 0 200 200\'%3E%3Crect width=\'200\' height=\'200\' fill=\'%23f5f0eb\'/%3E%3Ctext x=\'50\' y=\'115\' font-family=\'Playfair Display\' font-size=\'20\' fill=\'%23c9a94e\'%3EPerfumes%3C/text%3E%3C/svg%3E');">
+                            <span>Perfumes</span>
+                        </div>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-img" style="background-image: url('data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'200\' height=\'200\' viewBox=\'0 0 200 200\'%3E%3Crect width=\'200\' height=\'200\' fill=\'%23f5f0eb\'/%3E%3Ctext x=\'60\' y=\'115\' font-family=\'Playfair Display\' font-size=\'20\' fill=\'%23c9a94e\'%3EJoias%3C/text%3E%3C/svg%3E');">
+                            <span>Joias</span>
+                        </div>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-img" style="background-image: url('data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'200\' height=\'200\' viewBox=\'0 0 200 200\'%3E%3Crect width=\'200\' height=\'200\' fill=\'%23f5f0eb\'/%3E%3Ctext x=\'40\' y=\'115\' font-family=\'Playfair Display\' font-size=\'20\' fill=\'%23c9a94e\'%3EAcessórios%3C/text%3E%3C/svg%3E');">
+                            <span>Acessórios</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== PRODUTOS EM DESTAQUE ===== -->
+        <section class="featured section-padding">
+            <div class="container">
+                <h2 class="section-title">Produtos em Destaque</h2>
+                <div class="products-grid" id="productsGrid">
+                    <!-- Produto 1 -->
+                    <div class="product-card" data-id="1">
+                        <div class="product-image" style="background-image: url('data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'200\' height=\'200\' viewBox=\'0 0 200 200\'%3E%3Crect width=\'200\' height=\'200\' fill=\'%23e8e0d8\'/%3E%3Ctext x=\'50\' y=\'115\' font-family=\'Playfair Display\' font-size=\'16\' fill=\'%23c9a94e\'%3EProduto%3C/text%3E%3C/svg%3E');">
+                            <button class="favorite-btn" aria-label="Favoritar">♡</button>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-name">Perfume Ébano</h3>
+                            <p class="product-price">R$ 299,90</p>
+                            <button class="btn btn-gold btn-sm add-to-cart" data-id="1" data-name="Perfume Ébano" data-price="299.90">Comprar</button>
+                        </div>
+                    </div>
+
+                    <!-- Produto 2 -->
+                    <div class="product-card" data-id="2">
+                        <div class="product-image" style="background-image: url('data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'200\' height=\'200\' viewBox=\'0 0 200 200\'%3E%3Crect width=\'200\' height=\'200\' fill=\'%23e8e0d8\'/%3E%3Ctext x=\'50\' y=\'115\' font-family=\'Playfair Display\' font-size=\'16\' fill=\'%23c9a94e\'%3EProduto%3C/text%3E%3C/svg%3E');">
+                            <button class="favorite-btn" aria-label="Favoritar">♡</button>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-name">Colar Ouro Líquido</h3>
+                            <p class="product-price">R$ 459,90</p>
+                            <button class="btn btn-gold btn-sm add-to-cart" data-id="2" data-name="Colar Ouro Líquido" data-price="459.90">Comprar</button>
+                        </div>
+                    </div>
+
+                    <!-- Produto 3 -->
+                    <div class="product-card" data-id="3">
+                        <div class="product-image" style="background-image: url('data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'200\' height=\'200\' viewBox=\'0 0 200 200\'%3E%3Crect width=\'200\' height=\'200\' fill=\'%23e8e0d8\'/%3E%3Ctext x=\'50\' y=\'115\' font-family=\'Playfair Display\' font-size=\'16\' fill=\'%23c9a94e\'%3EProduto%3C/text%3E%3C/svg%3E');">
+                            <button class="favorite-btn" aria-label="Favoritar">♡</button>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-name">Brinco Pérola Negra</h3>
+                            <p class="product-price">R$ 189,90</p>
+                            <button class="btn btn-gold btn-sm add-to-cart" data-id="3" data-name="Brinco Pérola Negra" data-price="189.90">Comprar</button>
+                        </div>
+                    </div>
+
+                    <!-- Produto 4 -->
+                    <div class="product-card" data-id="4">
+                        <div class="product-image" style="background-image: url('data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'200\' height=\'200\' viewBox=\'0 0 200 200\'%3E%3Crect width=\'200\' height=\'200\' fill=\'%23e8e0d8\'/%3E%3Ctext x=\'50\' y=\'115\' font-family=\'Playfair Display\' font-size=\'16\' fill=\'%23c9a94e\'%3EProduto%3C/text%3E%3C/svg%3E');">
+                            <button class="favorite-btn" aria-label="Favoritar">♡</button>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-name">Bolsa Noite Estrelada</h3>
+                            <p class="product-price">R$ 349,90</p>
+                            <button class="btn btn-gold btn-sm add-to-cart" data-id="4" data-name="Bolsa Noite Estrelada" data-price="349.90">Comprar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== DEPOIMENTOS ===== -->
+        <section class="testimonials section-padding">
+            <div class="container">
+                <h2 class="section-title">O que dizem</h2>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="testimonial-avatar" style="background-image: url('data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'60\' height=\'60\' viewBox=\'0 0 60 60\'%3E%3Ccircle cx=\'30\' cy=\'30\' r=\'28\' fill=\'%23d4af37\'/%3E%3Ccircle cx=\'30\' cy=\'22\' r=\'10\' fill=\'%23fff\'/%3E%3Cpath d=\'M12 46c0-9 8-16 18-16s18 7 18 16\' fill=\'%23fff\'/%3E%3C/svg%3E');"></div>
+                        <p class="testimonial-text">"Cada peça conta uma história. Me sinto única usando Afrodite Secrets."</p>
+                        <span class="testimonial-author">— Marina S.</span>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-avatar" style="background-image: url('data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'60\' height=\'60\' viewBox=\'0 0 60 60\'%3E%3Ccircle cx=\'30\' cy=\'30\' r=\'28\' fill=\'%23d4af37\'/%3E%3Ccircle cx=\'30\' cy=\'22\' r=\'10\' fill=\'%23fff\'/%3E%3Cpath d=\'M12 46c0-9 8-16 18-16s18 7 18 16\' fill=\'%23fff\'/%3E%3C/svg%3E');"></div>
+                        <p class="testimonial-text">"O luxo em cada detalhe. Atendimento impecável e produtos divinos."</p>
+                        <span class="testimonial-author">— Camila R.</span>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-avatar" style="background-image: url('data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'60\' height=\'60\' viewBox=\'0 0 60 60\'%3E%3Ccircle cx=\'30\' cy=\'30\' r=\'28\' fill=\'%23d4af37\'/%3E%3Ccircle cx=\'30\' cy=\'22\' r=\'10\' fill=\'%23fff\'/%3E%3Cpath d=\'M12 46c0-9 8-16 18-16s18 7 18 16\' fill=\'%23fff\'/%3E%3C/svg%3E');"></div>
+                        <p class="testimonial-text">"Cada peça guarda um segredo. Cada segredo, uma história."</p>
+                        <span class="testimonial-author">— Beatriz L.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== NEWSLETTER ===== -->
+        <section class="newsletter section-padding">
+            <div class="container">
+                <div class="newsletter-content">
+                    <h2 class="section-title">Segredos exclusivos</h2>
+                    <p>Receba ofertas e novidades antes de todos.</p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <input type="email" placeholder="Seu e-mail" required />
+                        <button type="submit" class="btn btn-gold">Inscrever</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <span class="logo-icon">✦</span>
+                    AFRODITE <span class="logo-secrets">SECRETS</span>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Política de Privacidade</a>
+                    <a href="#">Termos de Uso</a>
+                    <a href="#">Troca e Devolução</a>
+                </div>
+                <div class="footer-social">
+                    <a href="#" aria-label="Instagram">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="2" width="20" height="20" rx="5"/>
+                            <circle cx="12" cy="12" r="5"/>
+                            <circle cx="17.5" cy="6.5" r="1.5" fill="currentColor"/>
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="Facebook">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="Pinterest">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M8 20c0-2 1-4 2-7 0 0 1 1 3 1s4-2 4-6c0-4-3-6-6-6S5 6 5 10c0 2 1 4 2 5s0 2-1 3"/>
+                            <circle cx="12" cy="12" r="10"/>
+                        </svg>
+                    </a>
+                </div>
+                <p class="footer-copy">&copy; 2026 Afrodite Secrets. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== TOAST ===== -->
+    <div class="toast" id="toast"></div>
+
+    <!-- ===== JAVASCRIPT DIRETAMENTE AQUI ===== -->
+    <script>
+        // ===== MENU MOBILE =====
+        const menuToggle = document.getElementById('menuToggle');
+        const mainNav = document.getElementById('mainNav');
+
+        if (menuToggle) {
+            menuToggle.addEventListener('click', () => {
+                mainNav.classList.toggle('open');
+                menuToggle.classList.toggle('active');
+            });
+        }
+
+        // ===== CARRINHO =====
+        let cart = [];
+        const cartBadge = document.querySelector('.cart-badge');
+        const toast = document.getElementById('toast');
+        let toastTimeout;
+
+        function updateCartBadge() {
+            const total = cart.reduce((sum, item) => sum + item.quantity, 0);
+            if (cartBadge) {
+                cartBadge.textContent = total;
+                cartBadge.style.transform = 'scale(1.4)';
+                setTimeout(() => {
+                    cartBadge.style.transform = 'scale(1)';
+                }, 200);
+            }
+        }
+
+        function showToast(message) {
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toast.textContent = message;
+            toast.classList.add('show');
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        document.querySelectorAll('.add-to-cart').forEach((btn) => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const id = btn.dataset.id;
+                const name = btn.dataset.name;
+                const price = parseFloat(btn.dataset.price);
+
+                const existing = cart.find((item) => item.id === id);
+                if (existing) {
+                    existing.quantity += 1;
+                } else {
+                    cart.push({ id, name, price, quantity: 1 });
+                }
+
+                updateCartBadge();
+                showToast(`✨ ${name} adicionado ao carrinho`);
+            });
+        });
+
+        // ===== FAVORITAR =====
+        document.querySelectorAll('.favorite-btn').forEach((btn) => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                btn.classList.toggle('active');
+                const isFavorite = btn.classList.contains('active');
+                const productCard = btn.closest('.product-card');
+                const productName = productCard?.querySelector('.product-name')?.textContent || 'Produto';
+
+                if (isFavorite) {
+                    showToast(`♡ ${productName} adicionado aos favoritos`);
+                } else {
+                    showToast(`♡ ${productName} removido dos favoritos`);
+                }
+
+                btn.style.transform = 'scale(1.4)';
+                setTimeout(() => {
+                    btn.style.transform = 'scale(1)';
+                }, 200);
+            });
+        });
+
+        // ===== NEWSLETTER =====
+        const newsletterForm = document.getElementById('newsletterForm');
+        if (newsletterForm) {
+            newsletterForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const input = newsletterForm.querySelector('input');
+                if (input.value.trim()) {
+                    showToast(`📬 Inscrição confirmada! Segredos a caminho.`);
+                    input.value = '';
+                }
+            });
+        }
+
+        // ===== SCROLL ANIMATION =====
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll(
+                '.product-card, .category-card, .testimonial-card'
+            );
+
+            const observer = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.style.opacity = '1';
+                            entry.target.style.transform = 'translateY(0)';
+                        }
+                    });
+                },
+                { threshold: 0.1 }
+            );
+
+            cards.forEach((card, i) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                card.style.transition = `opacity 0.6s ease ${i * 0.08}s, transform 0.6s ease ${i * 0.08}s`;
+                observer.observe(card);
+            });
+        });
+
+        console.log('✨ Afrodite Secrets — Luxo que revela segredos ✨');
+    </script>
+
+</body>
+</html>
